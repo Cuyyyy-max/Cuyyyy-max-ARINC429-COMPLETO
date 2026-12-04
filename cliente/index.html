@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ARINC-429-completo</title>
+    <link rel="stylesheet" href="./css/app.css">
+  </head>
+  <body>
+    <aside>
+      <h1>ARINC 429</h1>
+      <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#instrumentos">Instrumentos</a>
+        <a href="#envios">Envios</a>
+        <a href="#generador">Generador</a>
+        <a href="#serial">Serial</a>
+        <a href="#tension">Tension</a>
+        <a href="#historial">Historial</a>
+      </nav>
+    </aside>
+    <main>
+      <section id="dashboard">
+        <h2>Dashboard</h2>
+        <div class="tarjetas" id="tarjetas-dashboard"></div>
+        <h3>Ultimos envios</h3>
+        <table><thead><tr><th>ID</th><th>Instrumento</th><th>Valor</th><th>Fecha</th><th>Validacion</th></tr></thead><tbody id="tabla-dashboard"></tbody></table>
+      </section>
+      <section id="instrumentos">
+      <section id="envios">
+        <h2>Instrumentos</h2>
+        <form id="formulario-instrumento">
+          <input name="nombre" placeholder="Nombre" required>
+          <input name="descripcion" placeholder="Descripcion">
+          <input name="valorMinimo" type="number" step="any" placeholder="Minimo" required>
+          <input name="valorMaximo" type="number" step="any" placeholder="Maximo" required>
+          <input name="unidadMedida" placeholder="Unidad" required>
+          <input name="labelOctal" placeholder="LABEL octal" pattern="[0-7]{3}" value="000" required>
+          <input name="sdi" type="number" min="0" max="3" value="0" required>
+          <select name="tipoCodificacion">
+            <option>BNR</option>
+            <option>BCD</option>
+            <option>DISCRETA</option>
+          </select>
+          <input name="bitsDato" type="number" min="1" max="19" value="19">
+          <input name="resolucion" type="number" min="0.000001" step="any" value="1">
+          <select name="permiteNegativos"><option value="false">Sin negativos</option><option value="true">Permite negativos</option></select>
+          <input name="ssm" type="number" min="0" max="3" value="0" required>
+          <label><input name="activo" type="checkbox" checked> Activo</label>
+          <button type="submit">Crear instrumento</button>
+        </form>
+        <p id="mensaje"></p>
+        <table>
+          <thead><tr><th>ID</th><th>Nombre</th><th>Rango</th><th>Unidad</th><th>LABEL</th><th>Tipo</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody id="tabla-instrumentos"></tbody>
+        </table>
+      </section>
+      <section id="generador">
+        <h2>Envios</h2>
+        <form id="formulario-envio">
+          <select name="instrumentoId" id="select-instrumento" required></select>
+          <input name="valorEnviado" type="number" step="any" placeholder="Valor" required>
+          <button type="submit">Crear envio</button>
+        </form>
+        <p id="mensaje-envio"></p>
+        <table>
+          <thead><tr><th>ID</th><th>Instrumento</th><th>Valor</th><th>Fecha</th><th>Validacion</th><th>ARINC</th><th>Transmision</th><th>Acciones</th></tr></thead>
+          <tbody id="tabla-envios"></tbody>
+        </table>
+      </section>
+      <section id="serial">
+        <h2>Generador ARINC 429</h2>
+        <form id="formulario-generador">
+          <select name="instrumentoId" id="select-generador" required></select>
+          <input name="valor" type="number" step="any" placeholder="Valor" required>
+          <button type="submit">Generar palabra</button>
+        </form>
+        <p id="mensaje-generador"></p>
+        <pre id="resultado-generador">Sin generar.</pre>
+        <div id="bits-generador"></div>
+      </section>
+      <section id="tension">
+        <h2>Comunicacion serial</h2>
+        <form id="formulario-serial">
+          <input name="puerto" id="puerto-serial" placeholder="COM1">
+          <input name="velocidad" type="number" value="9600" min="1200" required>
+          <select name="modo"><option value="simulacion">Simulacion</option><option value="hardware">Hardware</option></select>
+          <button type="submit">Configurar</button>
+        </form>
+        <button id="conectar-serial" type="button">Conectar</button>
+        <button id="desconectar-serial" type="button">Desconectar</button>
+        <button id="listar-puertos" type="button">Listar puertos</button>
+        <pre id="estado-serial">Estado desconocido.</pre>
+      </section>
+      <section>
+        <h2>Salida de tension</h2>
+        <form id="formulario-tension">
+          <select name="instrumentoId" id="select-tension" required></select>
+          <input name="valor" type="number" step="any" placeholder="Valor original" required>
+          <input name="tensionMinima" type="number" min="5000" max="12000" value="5000">
+          <input name="tensionMaxima" type="number" min="5000" max="12000" value="12000">
+          <button type="submit">Calcular consigna</button>
+        </form>
+        <pre id="resultado-tension">Sin calcular.</pre>
+      </section>
+      <section id="historial">
+        <h2>Historial de operaciones</h2>
+        <table><thead><tr><th>ID</th><th>Instrumento</th><th>Valor</th><th>Fecha</th><th>ARINC</th><th>Transmision</th></tr></thead><tbody id="tabla-historial"></tbody></table>
+      </section>
+    </main>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

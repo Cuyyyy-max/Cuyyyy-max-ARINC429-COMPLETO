@@ -1,0 +1,137 @@
+:root {
+  color-scheme: light;
+  --azul: #123c69;
+  --cian: #0ea5a8;
+  --fondo: #eef3f8;
+  --tarjeta: #ffffff;
+  --texto: #18324a;
+  --borde: #d7e1ea;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+aside {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 24px 16px;
+  background: var(--azul);
+  color: white;
+}
+
+aside h1 { margin: 0 0 24px; font-size: 22px; }
+
+nav { display: flex; flex-direction: column; gap: 8px; }
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+nav a:hover { background: rgb(255 255 255 / 12%); }
+
+main { padding: 24px; min-width: 0; }
+
+section {
+  max-width: 1200px;
+  margin: 0 auto 24px;
+  padding: 20px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--tarjeta);
+  box-shadow: 0 4px 16px rgb(18 60 105 / 6%);
+  scroll-margin-top: 20px;
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.tarjeta {
+  padding: 16px;
+  border-left: 4px solid var(--cian);
+  border-radius: 8px;
+  background: #f7fafc;
+}
+
+.tarjeta strong { display: block; font-size: 28px; }
+
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+input, select, button {
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: var(--cian);
+  color: #082e31;
+  font-weight: 700;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+}
+
+pre {
+  overflow: auto;
+  padding: 12px;
+  border-radius: 8px;
+  background: #10243a;
+  color: #dceaf5;
+}
+
+#bits-generador {
+  display: grid;
+  grid-template-columns: repeat(32, minmax(18px, 1fr));
+  gap: 2px;
+}
+
+#bits-generador span {
+  padding: 6px 2px;
+  border: 1px solid var(--borde);
+  text-align: center;
+  background: #f3f7fa;
+  font-family: monospace;
+}
+
+@media (max-width: 780px) {
+  body { display: block; }
+  aside { position: static; height: auto; }
+  nav { flex-direction: row; flex-wrap: wrap; }
+  main { padding: 12px; }
+  table { display: block; overflow-x: auto; }
+  #bits-generador { grid-template-columns: repeat(16, 1fr); }
+}
